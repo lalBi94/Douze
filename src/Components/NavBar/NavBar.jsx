@@ -76,6 +76,7 @@ export default function NavBar() {
                     sx={{
                         order: { xs: 3, sm: 2 },
                         display: "flex",
+                        flexWrap: "wrap",
                         alignItems: "center",
                         gap: { xs: 2, sm: 2.5 },
                         width: { xs: "100%", sm: "auto" },
