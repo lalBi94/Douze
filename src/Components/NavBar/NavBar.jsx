@@ -1,7 +1,8 @@
 import { Link as RouterLink, useLocation } from "react-router-dom";
-import { Box, IconButton, Link, Sheet } from "@mui/joy";
+import { Box, IconButton, Link, Sheet, Stack } from "@mui/joy";
 import { useColorScheme } from "@mui/joy/styles";
 import { Heart, Moon, Sun } from "lucide-react";
+import SiteSearch from "../Search/SiteSearch";
 
 const links = [
     { to: "/Simflouz", label: "Simflouz" },
@@ -56,20 +57,28 @@ export default function NavBar() {
                     Douze
                 </Link>
 
-                <IconButton
-                    variant="plain"
-                    color="neutral"
-                    size="sm"
-                    onClick={() => setMode(isDark ? "light" : "dark")}
-                    aria-label={
-                        isDark
-                            ? "Passer au thème clair"
-                            : "Passer au thème sombre"
-                    }
-                    sx={{ ml: "auto", order: { xs: 2, sm: 3 } }}
+                <Stack
+                    direction="row"
+                    spacing={0.5}
+                    alignItems="center"
+                    sx={{ ml: { xs: "auto", sm: 0 }, order: { xs: 2, sm: 3 } }}
                 >
-                    {isDark ? <Sun size={17} /> : <Moon size={17} />}
-                </IconButton>
+                    <SiteSearch />
+
+                    <IconButton
+                        variant="plain"
+                        color="neutral"
+                        size="sm"
+                        onClick={() => setMode(isDark ? "light" : "dark")}
+                        aria-label={
+                            isDark
+                                ? "Passer au thème clair"
+                                : "Passer au thème sombre"
+                        }
+                    >
+                        {isDark ? <Sun size={17} /> : <Moon size={17} />}
+                    </IconButton>
+                </Stack>
 
                 <Box
                     component="nav"
