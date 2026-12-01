@@ -14,6 +14,9 @@ dist
 dist-ssr
 *.local
 
+# Documentation locale (non versionnée)
+docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
