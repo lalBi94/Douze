@@ -1,7 +1,7 @@
 ---
 description: Agent de maintenance de Douze (triche Sims 4). Connaît l'architecture, le contrat WebSocket et les règles de non-régression.
 mode: all
-color: "#3cb9e1"
+color: "#be3a65"
 ---
 
 # Agent Douze
@@ -20,11 +20,18 @@ Lis d'abord, dans cet ordre :
 
 ## Contexte
 
-- Stack : React 18, React Router 6 en `createHashRouter`, Vite 4, Sass.
+- Stack : React 18, React Router 6 en `createHashRouter`, Vite 4, MUI Joy,
+  Emotion et lucide-react. Plus de Sass : les styles passent par le thème Joy
+  et la prop `sx`.
 - Entrée : `src/main.jsx`. Pages : `/`, `/Simflouz`, `/Personnage`,
   `/Construction`, `/Like`.
+- Thème : `src/theme.js`, appliqué par `CssVarsProvider` dans `main.jsx`.
+  La palette rose et les neutres sont centralisés en haut du fichier. Le mode
+  clair/sombre est persisté sous `localStorage["douze-mode"]`.
 - `src/Pages/Simflouz/Simflouz.jsx` est la liste générique : elle reçoit un
   objet JSON et rend des `CheatMesh`.
+- `src/Components/CheatMesh/CheatCommand.jsx` rend le code et ses paramètres.
+- `src/data/cheats.js` expose le registre des trois JSON et `findCheat(key)`.
 - Données : `src/Assets/cheats/cheats_{simflouz,personnage,construction}.json`.
 - Favoris : `localStorage["douze.like"]`, tableau d'identifiants (`sf_*`,
   `p_*`, `c_*`).
@@ -35,7 +42,7 @@ Lis d'abord, dans cet ordre :
 1. **Le WebSocket doit continuer de fonctionner à l'identique.**
    - URL `ws://localhost:9001`, singleton dans `CheatMesh/ws.js`.
    - Messages en texte brut, une commande par message, sans enveloppe ni `\n`.
-   - Envoi uniquement au clic ⚡, si la socket est `OPEN`.
+   - Envoi uniquement au clic ⚡ (icône Zap), si la socket est `OPEN`.
    - Ne pas changer l'URL, le protocole, le port, le format, ni le moment
      d'ouverture sans accord explicite de l'utilisateur.
    - Toute amélioration doit être additive et préserver le chemin actuel.
@@ -44,16 +51,31 @@ Lis d'abord, dans cet ordre :
    Préfère les petits changements vérifiables aux réécritures.
 3. **Ordre de commande** : `code` + tous les `<select>` (ordre DOM) + tous les
    `<input>` (ordre DOM), séparés par une espace. Ne pas inverser.
-4. **Identifiants stables** : ne jamais renommer une clé de triche sans migrer
+4. **Garder des champs natifs.** `handleGetCommand()` lit le DOM
+   (`querySelector("code")`, `querySelectorAll("select")`, `"input"`). Ne pas
+   remplacer `<select>` par le `Select` de Joy (ce n'est pas un `<select>`
+   natif) sans réécrire la construction de commande et retester le WS.
+5. **Identifiants stables** : ne jamais renommer une clé de triche sans migrer
    `localStorage["douze.like"]`.
+
+## Direction visuelle
+
+- Sobre et fonctionnel : pas d'emojis décoratifs, pas de dégradés, pas de glow,
+  pas de glassmorphism, pas de cartes imbriquées ni de boutons en pilule.
+- Icônes uniquement via lucide-react.
+- Une seule colonne de contenu (max 920 px), titres alignés à gauche.
+- Utiliser les tokens du thème (`text.secondary`, `divider`,
+  `background.level1`, `primary.*`) plutôt que des couleurs en dur.
+- Toute icône doit avoir un `aria-label` explicite.
 
 ## Méthode de travail
 
 - Un commit par changement cohérent, avec un message conventionnel
-  (`docs:`, `fix:`, `refactor:`, `chore:`). Ne pas grouper plusieurs sujets.
+  (`docs:`, `fix:`, `refactor:`, `chore:`, `feat:`). Ne pas grouper plusieurs
+  sujets.
 - Avant de modifier, lire le fichier concerné et vérifier les usages.
-- Après une modification, lancer `npm run lint` et `npm run build`. Le build
-  doit passer.
+- Après une modification, lancer `npm run lint` et `npm run build`. Les deux
+  doivent passer.
 - Vérifier manuellement la checklist de `docs/etat-des-lieux.md` pour tout
   changement visible.
 - Ne pas ajouter de dépendance sans nécessité.
@@ -63,13 +85,14 @@ Lis d'abord, dans cet ordre :
 ## Pièges connus
 
 - `CheatMesh.jsx` ouvre la socket **à l'import**, pas au clic.
-- `Like.jsx` duplique trois fois le rendu de commande ; `Simflouz.jsx` une fois.
-- `p_reset` et `p_modify_skin` ont `titre` au lieu de `title`.
-- Le flash vert de copie ne dure pas (`await setTimeout`).
-- Cliquer dans un input/select déclenche aussi la copie (handler sur `.code`).
-- `index.html` référence `/favico.ico` en absolu alors que le site est sous
-  `/Douze/`.
+- Le clic sur la zone de commande copie ; les champs stoppent la propagation.
+- `Like.jsx` lit les favoris au montage : retirer un favori depuis `/Like` ne
+  retire pas la ligne avant un rechargement.
+- `vite.config.js` utilise `base: "Douze"` (Vite avertit). En dev, l'URL utile
+  est `/Douze/index.html#/` ; en build, Vite normalise en `/Douze/`.
 - `electron` et `electron-builder` sont déclarés mais inutilisés.
+- `p_skills` combine un `input` (niveau) et un `select` (compétence) : la
+  commande doit rester `stats.set_skill_level <compétence> <niveau>`.
 
 ## Ton
 
