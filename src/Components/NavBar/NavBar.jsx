@@ -1,35 +1,123 @@
-import "./NavBar.scss";
-import { Link } from "react-router-dom";
-import logo from "../../Assets/img/logo.png";
+import { Link as RouterLink, useLocation } from "react-router-dom";
+import { Box, IconButton, Link, Sheet } from "@mui/joy";
+import { useColorScheme } from "@mui/joy/styles";
+import { Heart, Moon, Sun } from "lucide-react";
+
+const links = [
+    { to: "/Simflouz", label: "Simflouz" },
+    { to: "/Personnage", label: "Personnage" },
+    { to: "/Construction", label: "Construction" },
+    { to: "/Like", label: "Favoris", icon: Heart },
+];
 
 export default function NavBar() {
+    const { pathname } = useLocation();
+    const { mode, setMode } = useColorScheme();
+    const isDark = mode === "dark";
+
     return (
-        <nav id="nav-container">
-            <ul id="links-container">
-                <img
-                    src={
-                        "https://upload.wikimedia.org/wikipedia/fr/thumb/3/34/Les_Sims_4_Logo.png/1200px-Les_Sims_4_Logo.png"
+        <Sheet
+            component="header"
+            sx={{
+                position: "sticky",
+                top: 0,
+                zIndex: 10,
+                borderBottom: "1px solid",
+                borderColor: "divider",
+                bgcolor: "background.surface",
+            }}
+        >
+            <Box
+                sx={{
+                    maxWidth: 920,
+                    mx: "auto",
+                    px: { xs: 2, sm: 3 },
+                    display: "flex",
+                    flexWrap: "wrap",
+                    alignItems: "center",
+                    columnGap: 3,
+                    rowGap: 0.5,
+                    py: { xs: 1, sm: 0 },
+                    minHeight: { sm: 56 },
+                }}
+            >
+                <Link
+                    component={RouterLink}
+                    to="/"
+                    underline="none"
+                    sx={{
+                        color: "text.primary",
+                        fontWeight: 700,
+                        fontSize: "lg",
+                        letterSpacing: "-0.02em",
+                        order: 1,
+                    }}
+                >
+                    Douze
+                </Link>
+
+                <IconButton
+                    variant="plain"
+                    color="neutral"
+                    size="sm"
+                    onClick={() => setMode(isDark ? "light" : "dark")}
+                    aria-label={
+                        isDark
+                            ? "Passer au thème clair"
+                            : "Passer au thème sombre"
                     }
-                    className="logo"
-                    alt="logo sims"
-                />
+                    sx={{ ml: "auto", order: { xs: 2, sm: 3 } }}
+                >
+                    {isDark ? <Sun size={17} /> : <Moon size={17} />}
+                </IconButton>
 
-                <Link className="link" to="/Simflouz">
-                    Simflouz
-                </Link>
+                <Box
+                    component="nav"
+                    sx={{
+                        order: { xs: 3, sm: 2 },
+                        display: "flex",
+                        alignItems: "center",
+                        gap: { xs: 2, sm: 2.5 },
+                        width: { xs: "100%", sm: "auto" },
+                        ml: { sm: "auto" },
+                        pb: { xs: 0.5, sm: 0 },
+                    }}
+                >
+                    {links.map(({ to, label, icon: Icon }) => {
+                        const active =
+                            pathname === to ||
+                            (to === "/Simflouz" && pathname === "/");
 
-                <Link className="link" to="/Personnage">
-                    Personnage
-                </Link>
-
-                <Link className="link" to="/Construction">
-                    Construction
-                </Link>
-
-                <Link className="link" to="/Like">
-                    💙
-                </Link>
-            </ul>
-        </nav>
+                        return (
+                            <Link
+                                key={to}
+                                component={RouterLink}
+                                to={to}
+                                aria-current={active ? "page" : undefined}
+                                underline="none"
+                                sx={{
+                                    display: "inline-flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                    py: 1,
+                                    fontSize: "sm",
+                                    fontWeight: active ? 600 : 400,
+                                    color: active
+                                        ? "primary.600"
+                                        : "text.secondary",
+                                    "&:hover": {
+                                        color: "text.primary",
+                                        textDecoration: "none",
+                                    },
+                                }}
+                            >
+                                {Icon && <Icon size={15} />}
+                                {label}
+                            </Link>
+                        );
+                    })}
+                </Box>
+            </Box>
+        </Sheet>
     );
 }
