@@ -20,7 +20,7 @@ export default function Like() {
     return (
         <Layout>
             {likes.length === 0 && (
-                <Typography level="body-md" textColor="text.tertiary">
+                <Typography level="body-md" textColor="text.secondary">
                     Aucun favori pour le moment.
                 </Typography>
             )}

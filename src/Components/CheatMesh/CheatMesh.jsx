@@ -146,7 +146,7 @@ export default function CheatMesh({ title, code, desc, meta }) {
                             "& input": {
                                 width: "7rem",
                                 "&::placeholder": {
-                                    color: "text.tertiary",
+                                    color: "text.secondary",
                                 },
                             },
                             "& select": {
@@ -165,7 +165,7 @@ export default function CheatMesh({ title, code, desc, meta }) {
                     {desc && (
                         <Typography
                             level="body-sm"
-                            textColor="text.tertiary"
+                            textColor="text.secondary"
                             sx={{ mt: 1 }}
                         >
                             {desc}
