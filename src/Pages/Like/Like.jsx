@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Typography } from "@mui/joy";
 import Layout from "./../../Layout/Layout";
 import CheatMesh from "../../Components/CheatMesh/CheatMesh";
 import CheatCommand from "../../Components/CheatMesh/CheatCommand";
@@ -18,6 +19,12 @@ export default function Like() {
 
     return (
         <Layout>
+            {likes.length === 0 && (
+                <Typography level="body-md" textColor="text.tertiary">
+                    Aucun favori pour le moment.
+                </Typography>
+            )}
+
             {likes.map((key) => {
                 const cheat = findCheat(key);
 
