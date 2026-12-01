@@ -25,7 +25,11 @@ const router = createHashRouter([
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-    <CssVarsProvider theme={theme} defaultMode="light">
+    <CssVarsProvider
+        theme={theme}
+        defaultMode="light"
+        modeStorageKey="douze-mode"
+    >
         <CssBaseline />
         <RouterProvider router={router} />
     </CssVarsProvider>
