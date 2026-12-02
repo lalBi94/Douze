@@ -364,7 +364,7 @@
         "desc": "[metier]: Le metier a choisir"
     },
     "p_reset": {
-        "title": "Debloquer votre sims d'un bug",
+        "titre": "Debloquer votre sims d'un bug",
         "code": "resetSim",
         "args_i": [
             "[prenom]",
@@ -373,7 +373,7 @@
         "desc": "[prenom]: Prenom du sims a debloque, [nom]: Nom du sims a debloque"
     },
     "p_modify_skin": {
-        "title": "Modifier le skin d'un sims",
+        "titre": "Modifier le skin d'un sims",
         "code": "cas.fulleditmode",
         "desc": "Pas de parametre, juste ecrire la commande."
     }

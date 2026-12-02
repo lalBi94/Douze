@@ -1,42 +1,91 @@
-import { useEffect } from "react";
-import { useSearchParams } from "react-router-dom";
-import { Typography } from "@mui/joy";
 import CheatMesh from "../../Components/CheatMesh/CheatMesh";
-import CheatCommand from "../../Components/CheatMesh/CheatCommand";
 import Layout from "./../../Layout/Layout";
 
 export default function Simflouz({ data }) {
-    const [searchParams, setSearchParams] = useSearchParams();
-    const highlightedKey = searchParams.get("cheat");
-
-    useEffect(() => {
-        if (!highlightedKey) return;
-
-        const timer = window.setTimeout(() => {
-            setSearchParams({}, { replace: true });
-        }, 2400);
-
-        return () => window.clearTimeout(timer);
-    }, [highlightedKey, setSearchParams]);
-
     return (
         <Layout>
             {data ? (
                 Object.keys(data).length > 0 ? (
-                    Object.keys(data).map((key) => (
+                    Object.keys(data).map((key, v) => (
                         <CheatMesh
                             key={key}
                             meta={key}
                             title={data[key].title}
-                            code={<CheatCommand cheat={data[key]} />}
+                            code={
+                                data[key].args_i && data[key].args_r ? (
+                                    <div className="code-spec">
+                                        <code>{data[key].code}</code>
+
+                                        {data[key].args_i.map(
+                                            (value, index) => (
+                                                <input
+                                                    type="text"
+                                                    placeholder={value}
+                                                    key={index}
+                                                />
+                                            )
+                                        )}
+
+                                        <select>
+                                            {data[key].args_r.map(
+                                                (value, index) => (
+                                                    <option
+                                                        id={index}
+                                                        value={
+                                                            data[key].args_r_v[
+                                                                index
+                                                            ]
+                                                        }
+                                                    >
+                                                        {value}
+                                                    </option>
+                                                )
+                                            )}
+                                        </select>
+                                    </div>
+                                ) : data[key].args_i || data[key].args_r ? (
+                                    <div className="code-spec">
+                                        <code>{data[key].code}</code>
+
+                                        {data[key].args_i ? (
+                                            data[key].args_i.map(
+                                                (value, index) => (
+                                                    <input
+                                                        type="text"
+                                                        placeholder={value}
+                                                        key={index}
+                                                    />
+                                                )
+                                            )
+                                        ) : (
+                                            <select>
+                                                {data[key].args_r.map(
+                                                    (value, index) => (
+                                                        <option
+                                                            value={
+                                                                data[key]
+                                                                    .args_r_v[
+                                                                    index
+                                                                ]
+                                                            }
+                                                            id={index}
+                                                        >
+                                                            {value}
+                                                        </option>
+                                                    )
+                                                )}
+                                            </select>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <code>{data[key].code}</code>
+                                )
+                            }
                             desc={data[key].desc}
-                            highlighted={key === highlightedKey}
                         />
                     ))
                 ) : (
-                    <Typography level="body-md" color="danger">
-                        Pas de code de triche
-                    </Typography>
+                    <p style={{ color: "red" }}>Pas de code de triche</p>
                 )
             ) : null}
         </Layout>

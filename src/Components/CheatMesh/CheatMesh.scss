@@ -1,0 +1,74 @@
+@import "../../Assets/styles/core.scss";
+
+.pg-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    background: $darkdarkmode;
+    border-radius: 10px;
+    margin: 2%;
+
+    .cheat-container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        color: #4a2436;
+        flex-wrap: wrap;
+        padding: 10px;
+        width: 100%;
+
+        .btn {
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            aspect-ratio: 1;
+            background: $darkdarkdarkmode;
+
+            &:hover {
+                background: #ffc2d9;
+            }
+        }
+
+        .title {
+            font-size: 20px;
+
+            @media (max-width: 850px) {
+                font-size: 15px;
+            }
+        }
+
+        .code {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            padding: 2%;
+            border-radius: 10px;
+            gap: 50px;
+            background: $darkdarkdarkmode;
+            transition: background-color 120ms ease;
+
+            &.copied {
+                background: #21b96b;
+            }
+
+            .code-spec {
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                padding: 10px;
+
+                .code-input {
+                    text-align: center;
+                }
+            }
+        }
+
+        .desc {
+        }
+    }
+}
