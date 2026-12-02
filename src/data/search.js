@@ -140,24 +140,31 @@ const pages = [
 export const searchPages = pages;
 
 const entries = [
-    ...pages.map((page) => ({ ...page, code: "" })),
+    ...pages.map((page) => ({ ...page, code: "", fuzzy: page.keywords })),
     ...cheatCategories.flatMap((category) =>
-        Object.entries(category.data).map(([key, cheat]) => ({
-            key,
-            route: category.route,
-            title: cheat.title || key,
-            category: category.label,
-            code: cheat.code || "",
-            description: cheat.desc || "",
-            keywords: [
-                category.label,
-                extraKeywords[key] || "",
-                ...(cheat.args_i || []),
-                ...(cheat.args_r || []),
-            ]
-                .filter(Boolean)
-                .join(" "),
-        }))
+        Object.entries(category.data).map(([key, cheat]) => {
+            const specific = extraKeywords[key] || "";
+
+            return {
+                key,
+                route: category.route,
+                title: cheat.title || key,
+                category: category.label,
+                code: cheat.code || "",
+                description: cheat.desc || "",
+                keywords: [
+                    category.label,
+                    specific,
+                    ...(cheat.args_i || []),
+                    ...(cheat.args_r || []),
+                ]
+                    .filter(Boolean)
+                    .join(" "),
+                // Les valeurs des listes déroulantes servent à la recherche
+                // exacte, mais pas aux corrections de fautes (trop bruyantes).
+                fuzzy: [category.label, specific].filter(Boolean).join(" "),
+            };
+        })
     ),
 ];
 
@@ -175,7 +182,11 @@ const index = entries.map((entry, position) => {
         codeText,
         keywordText,
         bodyText,
-        words: [...new Set(`${titleText} ${keywordText}`.split(" "))],
+        words: [
+            ...new Set(
+                `${titleText} ${normalize(entry.fuzzy || "")}`.split(" ")
+            ),
+        ],
         position,
     };
 });
@@ -206,7 +217,8 @@ export function searchSite(query, limit = 10) {
         if (entry.titleText === normalized) score += 60;
         else if (entry.titleText.includes(normalized)) score += 35;
 
-        if (entry.codeText.includes(normalized)) score += 30;
+        if (entry.codeText === normalized) score += 45;
+        else if (entry.codeText.includes(normalized)) score += 20;
 
         for (const term of terms) {
             const variants = [term, aliases[term]].filter(Boolean);
@@ -215,7 +227,7 @@ export function searchSite(query, limit = 10) {
                 score += 15;
                 matched += 1;
             } else if (variants.some((word) => entry.codeText.includes(word))) {
-                score += 12;
+                score += 14;
                 matched += 1;
             } else if (
                 variants.some((word) => entry.keywordText.includes(word))
