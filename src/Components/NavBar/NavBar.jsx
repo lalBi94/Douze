@@ -113,7 +113,7 @@ export default function NavBar() {
                                     fontSize: "sm",
                                     fontWeight: active ? 600 : 400,
                                     color: active
-                                        ? "primary.600"
+                                        ? "primary.plainColor"
                                         : "text.secondary",
                                     "&:hover": {
                                         color: "text.primary",

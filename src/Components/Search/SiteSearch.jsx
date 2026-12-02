@@ -304,7 +304,7 @@ export default function SiteSearch() {
                                             sx={{
                                                 color:
                                                     index === active
-                                                        ? "primary.700"
+                                                        ? "primary.plainColor"
                                                         : "text.primary",
                                             }}
                                         >
@@ -324,7 +324,7 @@ export default function SiteSearch() {
                                             sx={{
                                                 mt: 0.25,
                                                 fontFamily: "code",
-                                                color: "primary.600",
+                                                color: "primary.plainColor",
                                             }}
                                         >
                                             {item.code}
