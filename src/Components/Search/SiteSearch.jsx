@@ -118,6 +118,8 @@ export default function SiteSearch() {
                 onClick={() => setOpen(true)}
                 aria-label="Rechercher sur le site (Ctrl K)"
                 aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls="douze-search-dialog"
                 sx={{
                     minHeight: 32,
                     px: 1,
@@ -155,6 +157,7 @@ export default function SiteSearch() {
 
             <Modal open={open} onClose={() => setOpen(false)}>
                 <ModalDialog
+                    id="douze-search-dialog"
                     aria-label="Rechercher sur Douze"
                     sx={{
                         width: "min(680px, calc(100% - 32px))",
