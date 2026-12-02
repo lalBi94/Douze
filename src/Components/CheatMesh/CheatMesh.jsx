@@ -25,16 +25,38 @@ const readLikes = () => {
 };
 
 /**
- * @param {{title:string,code:HTMLElement,desc:string,meta:string}} props
+ * @param {{title:string,code:HTMLElement,desc:string,meta:string,highlighted?:boolean}} props
  */
-export default function CheatMesh({ title, code, desc, meta }) {
+export default function CheatMesh({
+    title,
+    code,
+    desc,
+    meta,
+    highlighted = false,
+}) {
+    const articleRef = useRef(null);
     const codeRef = useRef(null);
     const [liked, setLiked] = useState(false);
     const [copied, setCopied] = useState(false);
+    const [flash, setFlash] = useState(false);
 
     useEffect(() => {
         setLiked(readLikes().includes(meta));
     }, [meta]);
+
+    useEffect(() => {
+        if (!highlighted) return;
+
+        articleRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "center",
+        });
+        setFlash(true);
+
+        const timer = window.setTimeout(() => setFlash(false), 1800);
+
+        return () => window.clearTimeout(timer);
+    }, [highlighted]);
 
     const handleGetCommand = () => {
         let all = codeRef.current;
@@ -86,10 +108,19 @@ export default function CheatMesh({ title, code, desc, meta }) {
     return (
         <Box
             component="article"
+            ref={articleRef}
+            id={meta ? `cheat-${meta}` : undefined}
             sx={{
                 py: 2.5,
                 borderTop: "1px solid",
                 borderColor: "divider",
+                borderRadius: "sm",
+                bgcolor: flash ? "primary.softBg" : "transparent",
+                outline: "2px solid",
+                outlineColor: flash ? "primary.400" : "transparent",
+                outlineOffset: "2px",
+                transition:
+                    "background-color 200ms ease, outline-color 200ms ease",
                 "&:first-of-type": { borderTop: 0 },
             }}
         >

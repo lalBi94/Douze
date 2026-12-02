@@ -1,9 +1,24 @@
+import { useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Typography } from "@mui/joy";
 import CheatMesh from "../../Components/CheatMesh/CheatMesh";
 import CheatCommand from "../../Components/CheatMesh/CheatCommand";
 import Layout from "./../../Layout/Layout";
-import { Typography } from "@mui/joy";
 
 export default function Simflouz({ data }) {
+    const [searchParams, setSearchParams] = useSearchParams();
+    const highlightedKey = searchParams.get("cheat");
+
+    useEffect(() => {
+        if (!highlightedKey) return;
+
+        const timer = window.setTimeout(() => {
+            setSearchParams({}, { replace: true });
+        }, 2400);
+
+        return () => window.clearTimeout(timer);
+    }, [highlightedKey, setSearchParams]);
+
     return (
         <Layout>
             {data ? (
@@ -15,6 +30,7 @@ export default function Simflouz({ data }) {
                             title={data[key].title}
                             code={<CheatCommand cheat={data[key]} />}
                             desc={data[key].desc}
+                            highlighted={key === highlightedKey}
                         />
                     ))
                 ) : (
