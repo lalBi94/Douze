@@ -31,7 +31,12 @@ Lis d'abord, dans cet ordre :
 - `src/Pages/Simflouz/Simflouz.jsx` est la liste générique : elle reçoit un
   objet JSON et rend des `CheatMesh`.
 - `src/Components/CheatMesh/CheatCommand.jsx` rend le code et ses paramètres.
-- `src/data/cheats.js` expose le registre des trois JSON et `findCheat(key)`.
+- `src/Components/Search/SiteSearch.jsx` : déclencheur de la navbar + palette
+  de recherche (`Ctrl/Cmd+K`).
+- `src/data/cheats.js` expose le registre des trois JSON, `findCheat(key)` et
+  `findCheatCategory(key)`.
+- `src/data/search.js` construit l'index local (triches + pages) et expose
+  `searchSite(query)` : accents normalisés, fautes simples, mots-clés.
 - Données : `src/Assets/cheats/cheats_{simflouz,personnage,construction}.json`.
 - Favoris : `localStorage["douze.like"]`, tableau d'identifiants (`sf_*`,
   `p_*`, `c_*`).
@@ -57,6 +62,9 @@ Lis d'abord, dans cet ordre :
    natif) sans réécrire la construction de commande et retester le WS.
 5. **Identifiants stables** : ne jamais renommer une clé de triche sans migrer
    `localStorage["douze.like"]`.
+6. **Recherche locale uniquement.** Pas d'API, pas de télémétrie. Un résultat
+   navigue vers `/<Catégorie>?cheat=<clé>` ; `Simflouz` fait défiler et
+   surligne la carte, puis retire le paramètre après 2,4 s.
 
 ## Direction visuelle
 
@@ -86,6 +94,9 @@ Lis d'abord, dans cet ordre :
 
 - `CheatMesh.jsx` ouvre la socket **à l'import**, pas au clic.
 - Le clic sur la zone de commande copie ; les champs stoppent la propagation.
+- La recherche exige **tous** les mots de la requête (ET), avec en plus des
+  alias (`argent` → `simflouz`, `skills` → `competence`) et des mots-clés par
+  triche dans `src/data/search.js`.
 - `Like.jsx` lit les favoris au montage : retirer un favori depuis `/Like` ne
   retire pas la ligne avant un rechargement.
 - `vite.config.js` utilise `base: "Douze"` (Vite avertit). En dev, l'URL utile
